@@ -1,18 +1,18 @@
-{% set version = "0.4.1" %}
+{% set version = "0.5.0" %}
 {% set posix = 'm2-' if win else '' %}
 
 package:
   name: r-ridigbio
-  version: {{ version|replace("-", "_") }}
+  version: '{{ version|replace("-", "_") }}'
 
 source:
   url:
     - {{ cran_mirror }}/src/contrib/ridigbio_{{ version }}.tar.gz
     - {{ cran_mirror }}/src/contrib/Archive/ridigbio/ridigbio_{{ version }}.tar.gz
-  sha256: ef1e4d9c842875150cb28f3199a658abab56d9e9d11c774be34d7e45dd883d73
+  sha256: fa5e997a26af56e714d832c9c4ecdb88cec58c792664403c96724d3741ba2805
 
 build:
-  number: 1
+  number: 0
   noarch: generic
   rpaths:
     - lib/R/lib/
@@ -24,20 +24,18 @@ requirements:
   host:
     - r-base
     - r-cowplot
-    - r-httr
-    - r-jsonlite
     - r-kableextra
     - r-leaflet
     - r-plyr
+    - r-rgbif >=3.8.0
     - r-tidyverse
   run:
     - r-base
     - r-cowplot
-    - r-httr
-    - r-jsonlite
     - r-kableextra
     - r-leaflet
     - r-plyr
+    - r-rgbif >=3.8.0
     - r-tidyverse
 
 test:
@@ -48,8 +46,8 @@ test:
 about:
   home: https://github.com/iDigBio/ridigbio
   license: MIT
-  summary: An interface to iDigBio's search API that allows downloading specimen records. Searches are returned as a data.frame. Other functions such as the metadata end points return lists of information. iDigBio is a US project focused on digitizing and serving museum specimen collections on the web. See <https://www.idigbio.org>
-    for information on iDigBio.
+  summary: An interface to iDigBio's search API that allows downloading specimen records. Searches are returned as a data.frame. Other functions such as the metadata end points return lists of information. iDigBio is a US project focused on digitizing and serving museum specimen collections on the web. See 
+    <https://www.idigbio.org> for information on iDigBio.
   license_family: MIT
   license_file:
     - {{ environ["PREFIX"] }}/lib/R/share/licenses/MIT
